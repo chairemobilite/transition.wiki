@@ -5,5 +5,5 @@ Welcome to the transition wiki!
 Here are the main sections (work in progress):
 
 * Documentation
-> * [Property registry](Documentation-‐-Property-Registry-Database-Schema-(International-Survey))
+> * [Property registry](Documentation-‐-Property-Registry)
 > * [Weigthing](../../blob/main/docs/weighting/README.md)
