@@ -1,9 +1,9 @@
 Welcome to the transition wiki!
 
-Version française
+[Accueil](Version française)
 
 Here are the main sections (work in progress):
 
 * Documentation
-* > Property registry
-* > Weigthing
+> * Property registry
+> * Weigthing
