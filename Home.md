@@ -1,6 +1,6 @@
 Welcome to the transition wiki!
 
-[Accueil](Version française)
+[Version française](Accueil)
 
 Here are the main sections (work in progress):
 
