@@ -6,4 +6,4 @@ Voici les sections principales (en développement)
 
 * Documentation
 > * Role d'évaluation foncière
-> * Pondération
+> * [Pondération](../../blob/main/docs/weighting/README_fr.md)
