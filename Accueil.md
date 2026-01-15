@@ -5,5 +5,5 @@ Bienvenue sur le wiki de Transition!
 Voici les sections principales (en développement)
 
 * Documentation
-> * [Registre foncier](Documentation-‐-Registre-foncier
+> * [Registre foncier](Documentation-‐-Registre-foncier)
 > * [Pondération](../../blob/main/docs/weighting/README_fr.md)
