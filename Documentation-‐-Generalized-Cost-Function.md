@@ -21,6 +21,7 @@
 6. [Differentiated Time Valuations](#6-differentiated-time-valuations)
 7. [Transfer Penalties](#7-transfer-penalties)
 8. [Transfer Penalties by Frequency Combination](#8-transfer-penalties-by-frequency-combination)
+   - 8.1 [Timed Transfers and Integrated Timetables](#81-timed-transfers-and-integrated-timetables-taktfahrplan)
 9. [Value of Time](#9-value-of-time)
 10. [Crowding and Comfort](#10-crowding-and-comfort)
 11. [Reliability](#11-reliability)
@@ -103,6 +104,44 @@ Some formulations use multiplicative factors on IVT rather than additive penalti
 **Multiplicative example:** Transfer penalty = 0.2 × IVT (penalty increases with trip length)
 
 Most research supports **additive transfer penalties** for the pure penalty component, with waiting and walking time at transfers treated separately.
+
+### Detailed Variable Nomenclature
+
+For flexible implementation, the following variables are recommended:
+
+| Variable | Description | Detailed Section |
+|----------|-------------|------------------|
+| `T_access_orig` | Access time at origin | Section 6.2 |
+| `T_access_dest` | Access time at destination (egress) | Section 6.2 |
+| `T_walk_transfer` | Total walking time at all transfers | Sections 5, 7 |
+| `T_walk_transfer_i` | Walking time at transfer i | Section 7 |
+| `T_wait_transfer` | Total waiting time at all transfers | Sections 4, 7 |
+| `T_wait_transfer_i` | Waiting time at transfer i | Sections 6.1, 8 |
+| `T_ivt` | Total in-vehicle time | Section 3 |
+| `T_ivt_j` | In-vehicle time by mode j | Section 3 |
+| `N_transfers` | Total number of transfers | Section 7 |
+| `N_transfers_xy` | Number of transfers from mode x to mode y | Section 8 |
+| `Transfer_k` | Indicator for transfer k | Section 7 |
+| `Headway_L1` | Service headway of the first line boarded | Section 4 |
+| `Crowding_seg` | On-board crowding by segment (v2) | Section 10 |
+| `Is_timed_i` | Flag: is transfer i a timed/coordinated transfer | Section 8.1 |
+
+#### Options for Modeling Individual Transfers
+
+Two approaches are available:
+
+**Option A - Aggregated:** Use total times across all transfers
+```
+T_walk_transfer = Σ T_walk_transfer_i
+T_wait_transfer = Σ T_wait_transfer_i
+```
+
+**Option B - Disaggregated:** Model each transfer individually
+```
+Transfer_Cost = Σᵢ [ PTP(i) + α_walk × T_walk_transfer_i + α_wait × T_wait_transfer_i ]
+```
+
+Option B allows for transfer-specific adjustments (timed vs. untimed, good vs. poor facility).
 
 ---
 
@@ -556,6 +595,21 @@ Timed_Transfer_Cost ≈ PTP_base + α_walk × Transfer_Walk + minimal_wait
 
 Research from German "Integrale Taktfahrplan" (integrated timetable) systems shows timed transfers can reduce total transfer penalty by 60–80%.
 
+#### Link with Integrated Timetables (Integraler Taktfahrplan)
+
+Research on Swiss and German integrated timetable systems shows that timed transfers can reduce total transfer penalty by **60–80%**.
+
+| Parameter | Without Coordination | With Coordination | Reduction |
+|-----------|---------------------|-------------------|-----------|
+| Waiting time | H/2 (e.g., 30 min) | 3-8 min | 73-90% |
+| Anxiety/uncertainty | High (+5-10 min) | Low (+0-2 min) | 80% |
+| PTP base | 10-12 min | 6-8 min | 33% |
+| **Total** | 45-52 min | 9-18 min | **65-80%** |
+
+The "symmetry principle" used in European integrated timetables requires route travel times to be designed as multiples of H/2 minus buffer time. Optimal route durations for hourly service are approximately 28, 58, or 88 minutes.
+
+See also: [Documentation - Timed-Transfer Systems](Documentation-%E2%80%90-Timed%E2%80%90Transfer-Systems)
+
 ### Implementation Recommendation for Transition
 
 For initial implementation, Claude AI Opus 4.5 recommends a **destination-frequency-dependent model**:
@@ -591,6 +645,105 @@ def transfer_penalty(origin_headway, dest_headway, transfer_walk, is_timed=False
     
     return total
 ```
+
+### 8.1 Timed Transfers and Integrated Timetables (Taktfahrplan)
+
+#### Definition
+
+Timed transfers (pulse scheduling / coordinated transfers) are systems where vehicles from multiple routes are scheduled to arrive simultaneously at transfer points, minimizing passenger waiting time. Combined with clockface timetables (Taktfahrplan), where departures occur at consistent intervals (e.g., :15, :45 every hour), these systems create integrated networks that are both memorable and efficient.
+
+#### Impact on the Generalized Cost Function
+
+**Without coordination:** Average transfer wait = H/2 (30 min for hourly service)
+
+**With coordination:** Average transfer wait = Buffer/2 (typically 3-8 min)
+
+Documented reductions:
+- Transfer waiting time: **-60% to -85%**
+- Pure transfer penalty: **-10% to -30%** (reduced anxiety)
+- Reliability penalty: **-20% to -50%**
+- Connection probability: Improved to **95-98%**
+
+For hourly services, this translates to **22-27 equivalent minutes saved per transfer**.
+
+#### Expected Wait Time Formula with Coordination
+
+```python
+from scipy.stats import norm
+from math import sqrt
+
+def timed_transfer_expected_wait(
+    buffer: float,           # Planned buffer time (min)
+    sigma_feeder: float,     # Std dev of feeder vehicle arrival
+    sigma_connecting: float, # Std dev of connecting vehicle departure
+    headway: float           # Headway if connection is missed
+) -> float:
+    """
+    Calculate expected wait time at a timed transfer point,
+    accounting for the probability of missing the connection.
+    """
+    sigma_combined = sqrt(sigma_feeder**2 + sigma_connecting**2)
+    prob_missed = 1 - norm.cdf(buffer / sigma_combined)
+
+    wait_if_made = buffer / 2
+    wait_if_missed = buffer + headway / 2
+
+    return (1 - prob_missed) * wait_if_made + prob_missed * wait_if_missed
+```
+
+#### Buffer Time Recommendation
+
+**Optimal buffer = 1.5 to 2.0 × σ_combined** (typically 2-6 minutes)
+
+| System Reliability | σ_combined | Recommended Buffer | Connection Probability |
+|--------------------|------------|-------------------|----------------------|
+| High (Swiss rail) | 1-2 min | 3-4 min | 97-99% |
+| Medium (urban bus) | 2-3 min | 4-6 min | 93-97% |
+| Low (mixed traffic) | 3-5 min | 5-8 min | 85-93% |
+
+#### Worldwide Examples
+
+| Country | System | Implementation | Key Features |
+|---------|--------|----------------|--------------|
+| Switzerland | Integrated Taktfahrplan | Since 1982 | 98% connection reliability, all modes coordinated |
+| Germany | Deutschlandtakt | In development (target 2070) | €50-60B investment, 30-min intercity pulse |
+| Netherlands | Multi-hub integration | Since 1970 | Every station ≥2×/hour since 2014 |
+| USA | Timed transfer (bus) | Various cities | Portland (1979), Ann Arbor, Boulder |
+
+#### Implementation Flag for Transition
+
+When a transfer is identified as **timed/coordinated**, apply the following adjustments:
+
+```python
+def transfer_penalty_with_coordination(
+    base_penalty: float,
+    transfer_walk: float,
+    dest_headway: float,
+    is_timed: bool = False,
+    buffer: float = 4.0
+) -> float:
+
+    if is_timed:
+        # Timed transfer: minimal wait, reduced anxiety
+        expected_wait = buffer / 2  # ~2 min instead of H/2
+        anxiety_factor = 0  # Eliminated
+        ptp_reduction = 0.7  # 30% reduction in pure penalty
+    else:
+        # Standard transfer
+        if dest_headway <= 12:
+            expected_wait = 0.5 * dest_headway
+        else:
+            expected_wait = 0.25 * dest_headway + 3
+        anxiety_factor = 4 if dest_headway <= 20 else 8
+        ptp_reduction = 1.0
+
+    ptp_base = 8 * ptp_reduction
+    total = ptp_base + (2.0 * expected_wait) + (1.8 * transfer_walk) + anxiety_factor
+
+    return total
+```
+
+See also: [Documentation - Timed-Transfer Systems](Documentation-%E2%80%90-Timed%E2%80%90Transfer-Systems)
 
 ---
 
@@ -901,6 +1054,31 @@ generalized_cost:
     seated_base: 1.0
     standing_base: 1.3
     increment_per_10pct_over_capacity: 0.05
+
+  # Timed transfers / coordinated transfers configuration
+  timed_transfers:
+    enabled: true
+    default_buffer: 4  # minutes
+    anxiety_reduction: 0.8  # 80% reduction when timed
+    wait_reduction: 0.75  # 75% reduction when timed
+    ptp_reduction: 0.7  # 30% reduction in pure transfer penalty
+
+    # Identification of coordinated transfer hubs
+    coordinated_hubs:
+      - name: "Central Station"
+        lines: ["L1", "L2", "L3"]
+        pulse_minute: 0  # Arrivals at :57-:59, departures at :01-:03
+        buffer_time: 4
+      - name: "East Terminal"
+        lines: ["L2", "L5", "L7"]
+        pulse_minute: 30  # Half-hour offset
+        buffer_time: 5
+
+    # Automatic detection based on schedule analysis
+    auto_detect:
+      enabled: true
+      max_buffer_threshold: 8  # minutes - max time between arrival and departure to be considered timed
+      min_services_per_hour: 1  # minimum frequency to analyze
 ```
 
 ---
@@ -1012,6 +1190,30 @@ U.S. Department of Transportation. (2016). *Revised departmental guidance on val
 
 <a id="ref-webtag2017"></a>
 UK Department for Transport. (2017). *TAG data book* (WebTAG). Transport Analysis Guidance. https://www.gov.uk/government/publications/tag-data-book
+
+### Integrated Timetables and Timed Transfers
+
+Abkowitz, M., Josef, R., Tozzi, J., & Driscoll, M. K. (1987). Operational feasibility of timed transfer in transit systems. *Journal of Transportation Engineering*, 113(2), 168–177. https://doi.org/10.1061/(ASCE)0733-947X(1987)113:2(168)
+
+Ceder, A., Golany, B., & Tal, O. (2001). Creating bus timetables with maximal synchronization. *Transportation Research Part A: Policy and Practice*, 35(10), 913–928. https://doi.org/10.1016/S0965-8564(00)00032-X
+
+Daganzo, C. F., & Anderson, P. (2016). Coordinated transit scheduling. *Transportation Science*, 50(3), 1084–1096.
+
+Kyte, M., Stoner, J., & Cryer, J. (1982). *A time-transfer system for public transit*. U.S. Urban Mass Transportation Administration. https://trid.trb.org/view/183344
+
+Müller, T. H. J., & Furth, P. G. (2009). Transfer scheduling and control to reduce passenger waiting time. *Transportation Research Record: Journal of the Transportation Research Board*, 2112(1), 111–118. https://doi.org/10.3141/2112-14
+
+Schöbel, A. (2012). Line planning in public transportation: Models and methods. *OR Spectrum*, 34(3), 491–510. https://doi.org/10.1007/s00291-011-0251-6
+
+Wong, R. C. W., Yuen, T. W. Y., Fung, K. W., & Leung, J. M. Y. (2008). Optimizing timetable synchronization for rail mass transit. *Transportation Science*, 42(1), 57–69. https://doi.org/10.1287/trsc.1070.0200
+
+### Online Resources on Integrated Timetables
+
+de Kemmeter, F. (2023). The integrated clockface timetable. *Mediarail.be*. https://mediarail.wordpress.com/integrated-clockface-timetable/
+
+Levy, A. (2019). The Swiss-German model of public transport. *Pedestrian Observations*. https://pedestrianobservations.com/
+
+Walker, J. (2012). Timed connections vs. high frequency. *Human Transit*. https://humantransit.org/
 
 ### Other Sources
 
