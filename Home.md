@@ -8,4 +8,4 @@ Here are the main sections (work in progress):
 > * [Property registry](Documentation-‐-Property-Registry)
 > * [Weigthing](../../blob/main/docs/weighting/README.md)
 > * [Generalized Cost Function](Documentation-‐-Generalized-Cost-Function)
-> * [Time Transfer System](Documentation-‐-Timed‐Transfer-Systems)
+> * [Timed-Transfer System](Documentation-‐-Timed‐Transfer-Systems)
