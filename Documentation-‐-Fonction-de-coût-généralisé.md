@@ -1083,6 +1083,21 @@ U.S. Department of Transportation. (2016). *Revised departmental guidance on val
 <a id="ref-webtag2017"></a>
 UK Department for Transport. (2017). *TAG data book* (WebTAG). Transport Analysis Guidance. https://www.gov.uk/government/publications/tag-data-book
 
+### Horaires intégrés et correspondances coordonnées
+
+Abkowitz, M., Josef, R., Tozzi, J., & Driscoll, M. K. (1987). Operational feasibility 
+of timed transfer in transit systems. *Journal of Transportation Engineering*, 113(2), 
+168–177. https://doi.org/10.1061/(ASCE)0733-947X(1987)113:2(168)
+
+Ceder, A., Golany, B., & Tal, O. (2001). Creating bus timetables with maximal 
+synchronization. *Transportation Research Part A*, 35(10), 913–928.
+
+Schöbel, A. (2012). Line planning in public transportation: Models and methods. 
+*OR Spectrum*, 34(3), 491–510. https://doi.org/10.1007/s00291-011-0251-6
+
+de Kemmeter, F. (2023). The integrated clockface timetable. *Mediarail.be*.
+https://mediarail.wordpress.com/integrated-clockface-timetable/
+
 ### Autres sources
 
 <a id="ref-humantransit"></a>
