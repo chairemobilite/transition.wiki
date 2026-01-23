@@ -1,4 +1,4 @@
-# Fonctions de coût généralisé pour le transport collectif
+# Fonctions de coût généralisé pour le transport en commun
 ## Guide complet des paramètres pour l'optimisation des réseaux
 
 **Objectif du document :** Documentation wiki et guide d'implémentation pour la plateforme d'optimisation de réseaux de transport en commun Transition
@@ -21,6 +21,7 @@
 6. [Valorisations différenciées du temps](#6-valorisations-différenciées-du-temps)
 7. [Pénalités de correspondance](#7-pénalités-de-correspondance)
 8. [Pénalités de correspondance selon la combinaison de fréquences](#8-pénalités-de-correspondance-selon-la-combinaison-de-fréquences)
+   - 8.1 [Correspondances coordonnées et horaires intégrés](#81-correspondances-coordonnées-et-horaires-intégrés-taktfahrplan)
 9. [Valeur du temps](#9-valeur-du-temps)
 10. [Affluence et confort](#10-affluence-et-confort)
 11. [Fiabilité](#11-fiabilité)
@@ -94,26 +95,6 @@ CG = Tarif/VT
    + CSA_mode
 ```
 
-### Nomenclature détaillée des variables
-
-Pour une implémentation flexible, les variables suivantes sont recommandées :
-
-| Variable | Description | Section détaillée |
-|----------|-------------|-------------------|
-| `T_acc_orig` | Temps d'accès à l'origine | Section 6.2 |
-| `T_acc_des` | Temps d'accès à la destination | Section 6.2 |
-| `T_mar_corr` | Temps total de marche aux correspondances | Section 5, 7 |
-| `T_mar_corr_i` | Temps de marche à la correspondance i | Section 7 |
-| `T_att_corr` | Temps total d'attente aux correspondances | Section 4, 7 |
-| `T_att_corr_i` | Temps d'attente à la correspondance i | Section 6.1, 8 |
-| `T_veh` | Temps total en véhicule | Section 3 |
-| `T_veh_j` | Temps en véhicule par mode j | Section 3 |
-| `Nb_corr` | Nombre total de correspondances | Section 7 |
-| `Nb_corr_xy` | Nombre de correspondances mode x → mode y | Section 8 |
-| `Corr_k` | Indicateur de la correspondance k | Section 7 |
-| `Int_L1` | Intervalle de service de la première ligne | Section 4 |
-| `Charge_seg` | Charge à bord par segment (v2) | Section 10 |
-
 ### Multiplicatif vs. Additif
 
 Certaines formulations utilisent des facteurs multiplicatifs sur le TEV plutôt que des pénalités additives. Celles-ci sont mathématiquement équivalentes lorsqu'exprimées par rapport au TEV mais diffèrent dans leur mise à l'échelle avec la longueur du trajet.
@@ -123,6 +104,44 @@ Certaines formulations utilisent des facteurs multiplicatifs sur le TEV plutôt 
 **Exemple multiplicatif :** Pénalité de correspondance = 0,2 × TEV (la pénalité augmente avec la longueur du trajet)
 
 La plupart des recherches soutiennent les **pénalités de correspondance additives** pour la composante de pénalité pure, avec le temps d'attente et de marche aux correspondances traités séparément.
+
+### Nomenclature détaillée des variables
+
+Pour une implémentation flexible, les variables suivantes sont recommandées :
+
+| Variable | Description | Section détaillée |
+|----------|-------------|-------------------|
+| `T_acc_orig` | Temps d'accès à l'origine | Section 6.2 |
+| `T_acc_des` | Temps d'accès à la destination (sortie) | Section 6.2 |
+| `T_mar_corr` | Temps total de marche à toutes les correspondances | Sections 5, 7 |
+| `T_mar_corr_i` | Temps de marche à la correspondance i | Section 7 |
+| `T_att_corr` | Temps total d'attente à toutes les correspondances | Sections 4, 7 |
+| `T_att_corr_i` | Temps d'attente à la correspondance i | Sections 6.1, 8 |
+| `T_veh` | Temps total en véhicule | Section 3 |
+| `T_veh_j` | Temps en véhicule par mode j | Section 3 |
+| `Nb_corr` | Nombre total de correspondances | Section 7 |
+| `Nb_corr_xy` | Nombre de correspondances du mode x vers le mode y | Section 8 |
+| `Corr_k` | Indicateur de la correspondance k | Section 7 |
+| `Int_L1` | Intervalle de service de la première ligne empruntée | Section 4 |
+| `Charge_seg` | Charge à bord par segment (v2) | Section 10 |
+| `Est_coord_i` | Indicateur : la correspondance i est-elle coordonnée | Section 8.1 |
+
+#### Options pour la modélisation des correspondances individuelles
+
+Deux approches sont disponibles :
+
+**Option A - Agrégée :** Utiliser les temps totaux de toutes les correspondances
+```
+T_mar_corr = Σ T_mar_corr_i
+T_att_corr = Σ T_att_corr_i
+```
+
+**Option B - Désagrégée :** Modéliser chaque correspondance individuellement
+```
+Cout_Correspondance = Σᵢ [ PCP(i) + α_marche × T_mar_corr_i + α_attente × T_att_corr_i ]
+```
+
+L'option B permet des ajustements spécifiques par correspondance (coordonnée vs non coordonnée, bonne vs mauvaise installation).
 
 ---
 
@@ -503,56 +522,6 @@ Cout_Total_Correspondances = Σᵢ [ PCP(i) + α_marche × Marche(i) + α_attent
 
 ## 8. Pénalités de correspondance selon la combinaison de fréquences
 
-### 8.1 Correspondances coordonnées et horaires intégrés (Timed Transfers)
-
-La recherche sur les systèmes suisses et allemands montre que les correspondances 
-coordonnées peuvent réduire la pénalité totale de correspondance de **60–80%**.
-
-| Paramètre | Sans coordination | Avec coordination | Réduction |
-|-----------|------------------|-------------------|-----------|
-| Temps d'attente | H/2 (ex: 30 min) | 3-8 min | 73-90% |
-| Anxiété/incertitude | Élevée (+5-10 min) | Faible (+0-2 min) | 80% |
-| PCP base | 10-12 min | 6-8 min | 33% |
-| **Total** | 45-52 min | 9-18 min | **65-80%** |
-
-Voir aussi : [Documentation - Horaires intégrés et cadencés](Documentation-‐-Horaires-intégrés-et-cadencés)
-
-#### Impact sur la fonction de coût généralisé
-
-Sans coordination : Attente moyenne = H/2 (30 min pour un service horaire)
-Avec coordination : Attente moyenne = Buffer/2 (typiquement 3-8 min)
-
-Réduction documentée :
-- Temps d'attente en correspondance : -60% à -85%
-- Pénalité pure de correspondance : -10% à -30% (anxiété réduite)
-- Pénalité de fiabilité : -20% à -50%
-
-#### Formule d'attente espérée avec coordination
-```python
-def attente_correspondance_coordonnee(
-    buffer: float,           # Marge planifiée (min)
-    sigma_arrivee: float,    # Écart-type véhicule alimentant
-    sigma_depart: float,     # Écart-type véhicule connecté
-    headway: float           # Intervalle si correspondance manquée
-) -> float:
-    
-    sigma_combine = sqrt(sigma_arrivee**2 + sigma_depart**2)
-    prob_manquee = 1 - norm.cdf(buffer / sigma_combine)
-    
-    attente_si_reussie = buffer / 2
-    attente_si_manquee = buffer + headway / 2
-    
-    return (1 - prob_manquee) * attente_si_reussie + prob_manquee * attente_si_manquee
-```
-
-#### Recommandation de buffer
-Buffer optimal = 1.5 à 2.0 × σ_combiné (typiquement 2-6 minutes)
-
-#### Exemples mondiaux
-- Suisse : Taktfahrplan intégral depuis 1982, probabilité connexion 98%
-- Allemagne : Deutschlandtakt en développement
-- Pays-Bas : Horaire cadencé depuis 1970
-
 ### Lacune de recherche
 
 **Constat important :** Malgré des recherches approfondies dans les sources anglaises, françaises, allemandes, néerlandaises et espagnoles, **aucune recherche académique spécifique n'a été trouvée** qui quantifie directement les pénalités de correspondance pour les quatre combinaisons de fréquences :
@@ -626,6 +595,21 @@ Cout_Correspondance_Coordonnee ≈ PCP_base + α_marche × Marche_Correspondance
 
 La recherche sur les systèmes allemands « Integrale Taktfahrplan » (horaire intégré) montre que les correspondances coordonnées peuvent réduire la pénalité totale de correspondance de 60–80%.
 
+#### Lien avec les horaires intégrés (Integraler Taktfahrplan)
+
+La recherche sur les systèmes d'horaires intégrés suisses et allemands montre que les correspondances coordonnées peuvent réduire la pénalité totale de correspondance de **60–80 %**.
+
+| Paramètre | Sans coordination | Avec coordination | Réduction |
+|-----------|-------------------|-------------------|-----------|
+| Temps d'attente | H/2 (ex : 30 min) | 3-8 min | 73-90 % |
+| Anxiété/incertitude | Élevée (+5-10 min) | Faible (+0-2 min) | 80 % |
+| PCP base | 10-12 min | 6-8 min | 33 % |
+| **Total** | 45-52 min | 9-18 min | **65-80 %** |
+
+Le « principe de symétrie » utilisé dans les horaires intégrés européens exige que les temps de parcours des lignes soient conçus comme des multiples de H/2 moins le temps de marge. Les durées de trajet optimales pour un service horaire sont d'environ 28, 58 ou 88 minutes.
+
+Voir aussi : [Documentation - Horaires intégrés et cadencés](Documentation-%E2%80%90-Horaires-int%C3%A9gr%C3%A9s-et-cadenc%C3%A9s)
+
 ### Recommandation d'implémentation pour Transition
 
 Pour une implémentation initiale, Claude AI Opus 4.5 recommande un **modèle dépendant de la fréquence de destination** :
@@ -661,6 +645,105 @@ def penalite_correspondance(intervalle_origine, intervalle_dest, marche_correspo
 
     return total
 ```
+
+### 8.1 Correspondances coordonnées et horaires intégrés (Taktfahrplan)
+
+#### Définition
+
+Les correspondances coordonnées (pulse scheduling / timed transfers) sont des systèmes où les véhicules de plusieurs lignes sont planifiés pour arriver simultanément aux points de correspondance, minimisant ainsi le temps d'attente des passagers. Combinés avec les horaires cadencés (Taktfahrplan), où les départs ont lieu à des intervalles réguliers (par exemple, :15, :45 chaque heure), ces systèmes créent des réseaux intégrés à la fois mémorables et efficaces.
+
+#### Impact sur la fonction de coût généralisé
+
+**Sans coordination :** Attente moyenne en correspondance = H/2 (30 min pour un service horaire)
+
+**Avec coordination :** Attente moyenne en correspondance = Marge/2 (typiquement 3-8 min)
+
+Réductions documentées :
+- Temps d'attente en correspondance : **-60 % à -85 %**
+- Pénalité pure de correspondance : **-10 % à -30 %** (anxiété réduite)
+- Pénalité de fiabilité : **-20 % à -50 %**
+- Probabilité de connexion : Améliorée à **95-98 %**
+
+Pour les services horaires, cela se traduit par **22-27 minutes équivalentes économisées par correspondance**.
+
+#### Formule du temps d'attente espéré avec coordination
+
+```python
+from scipy.stats import norm
+from math import sqrt
+
+def attente_correspondance_coordonnee(
+    marge: float,              # Marge planifiée (min)
+    sigma_alimenteur: float,   # Écart-type d'arrivée du véhicule alimenteur
+    sigma_connecteur: float,   # Écart-type de départ du véhicule connecteur
+    intervalle: float          # Intervalle si correspondance manquée
+) -> float:
+    """
+    Calcule le temps d'attente espéré à un point de correspondance coordonnée,
+    en tenant compte de la probabilité de manquer la correspondance.
+    """
+    sigma_combine = sqrt(sigma_alimenteur**2 + sigma_connecteur**2)
+    prob_manquee = 1 - norm.cdf(marge / sigma_combine)
+
+    attente_si_reussie = marge / 2
+    attente_si_manquee = marge + intervalle / 2
+
+    return (1 - prob_manquee) * attente_si_reussie + prob_manquee * attente_si_manquee
+```
+
+#### Recommandation de marge (buffer)
+
+**Marge optimale = 1,5 à 2,0 × σ_combiné** (typiquement 2-6 minutes)
+
+| Fiabilité du système | σ_combiné | Marge recommandée | Probabilité de connexion |
+|----------------------|-----------|-------------------|-------------------------|
+| Élevée (rail suisse) | 1-2 min | 3-4 min | 97-99 % |
+| Moyenne (bus urbain) | 2-3 min | 4-6 min | 93-97 % |
+| Faible (circulation mixte) | 3-5 min | 5-8 min | 85-93 % |
+
+#### Exemples mondiaux
+
+| Pays | Système | Mise en œuvre | Caractéristiques clés |
+|------|---------|---------------|----------------------|
+| Suisse | Taktfahrplan intégré | Depuis 1982 | 98 % de fiabilité des connexions, tous modes coordonnés |
+| Allemagne | Deutschlandtakt | En développement (cible 2070) | Investissement de 50-60 Mrd €, pulse interurbain de 30 min |
+| Pays-Bas | Intégration multi-pôles | Depuis 1970 | Chaque gare ≥2×/heure depuis 2014 |
+| États-Unis | Correspondance coordonnée (bus) | Diverses villes | Portland (1979), Ann Arbor, Boulder |
+
+#### Indicateur d'implémentation pour Transition
+
+Lorsqu'une correspondance est identifiée comme **coordonnée**, appliquer les ajustements suivants :
+
+```python
+def penalite_correspondance_avec_coordination(
+    penalite_base: float,
+    marche_correspondance: float,
+    intervalle_dest: float,
+    est_coordonnee: bool = False,
+    marge: float = 4.0
+) -> float:
+
+    if est_coordonnee:
+        # Correspondance coordonnée : attente minimale, anxiété réduite
+        attente_prevue = marge / 2  # ~2 min au lieu de H/2
+        facteur_anxiete = 0  # Éliminé
+        reduction_pcp = 0.7  # 30 % de réduction de la pénalité pure
+    else:
+        # Correspondance standard
+        if intervalle_dest <= 12:
+            attente_prevue = 0.5 * intervalle_dest
+        else:
+            attente_prevue = 0.25 * intervalle_dest + 3
+        facteur_anxiete = 4 if intervalle_dest <= 20 else 8
+        reduction_pcp = 1.0
+
+    pcp_base = 8 * reduction_pcp
+    total = pcp_base + (2.0 * attente_prevue) + (1.8 * marche_correspondance) + facteur_anxiete
+
+    return total
+```
+
+Voir aussi : [Documentation - Horaires intégrés et cadencés](Documentation-%E2%80%90-Horaires-int%C3%A9gr%C3%A9s-et-cadenc%C3%A9s)
 
 ---
 
@@ -971,6 +1054,31 @@ cout_generalise:
     assis_base: 1.0
     debout_base: 1.3
     increment_par_10pct_sur_capacite: 0.05
+
+  # Configuration des correspondances coordonnées
+  correspondances_coordonnees:
+    activer: true
+    marge_defaut: 4  # minutes
+    reduction_anxiete: 0.8  # 80 % de réduction si coordonnée
+    reduction_attente: 0.75  # 75 % de réduction si coordonnée
+    reduction_pcp: 0.7  # 30 % de réduction de la pénalité pure
+
+    # Identification des pôles d'échanges coordonnés
+    poles_coordonnes:
+      - nom: "Gare Centrale"
+        lignes: ["L1", "L2", "L3"]
+        minute_pulse: 0  # Arrivées à :57-:59, départs à :01-:03
+        temps_marge: 4
+      - nom: "Terminus Est"
+        lignes: ["L2", "L5", "L7"]
+        minute_pulse: 30  # Décalage de la demi-heure
+        temps_marge: 5
+
+    # Détection automatique basée sur l'analyse des horaires
+    detection_auto:
+      activer: true
+      seuil_marge_max: 8  # minutes - temps max entre arrivée et départ pour être considéré coordonné
+      services_min_par_heure: 1  # fréquence minimale à analyser
 ```
 
 ---
@@ -1085,18 +1193,27 @@ UK Department for Transport. (2017). *TAG data book* (WebTAG). Transport Analysi
 
 ### Horaires intégrés et correspondances coordonnées
 
-Abkowitz, M., Josef, R., Tozzi, J., & Driscoll, M. K. (1987). Operational feasibility 
-of timed transfer in transit systems. *Journal of Transportation Engineering*, 113(2), 
-168–177. https://doi.org/10.1061/(ASCE)0733-947X(1987)113:2(168)
+Abkowitz, M., Josef, R., Tozzi, J., & Driscoll, M. K. (1987). Operational feasibility of timed transfer in transit systems. *Journal of Transportation Engineering*, 113(2), 168–177. https://doi.org/10.1061/(ASCE)0733-947X(1987)113:2(168)
 
-Ceder, A., Golany, B., & Tal, O. (2001). Creating bus timetables with maximal 
-synchronization. *Transportation Research Part A*, 35(10), 913–928.
+Ceder, A., Golany, B., & Tal, O. (2001). Creating bus timetables with maximal synchronization. *Transportation Research Part A: Policy and Practice*, 35(10), 913–928. https://doi.org/10.1016/S0965-8564(00)00032-X
 
-Schöbel, A. (2012). Line planning in public transportation: Models and methods. 
-*OR Spectrum*, 34(3), 491–510. https://doi.org/10.1007/s00291-011-0251-6
+Daganzo, C. F., & Anderson, P. (2016). Coordinated transit scheduling. *Transportation Science*, 50(3), 1084–1096.
 
-de Kemmeter, F. (2023). The integrated clockface timetable. *Mediarail.be*.
-https://mediarail.wordpress.com/integrated-clockface-timetable/
+Kyte, M., Stoner, J., & Cryer, J. (1982). *A time-transfer system for public transit*. U.S. Urban Mass Transportation Administration. https://trid.trb.org/view/183344
+
+Müller, T. H. J., & Furth, P. G. (2009). Transfer scheduling and control to reduce passenger waiting time. *Transportation Research Record: Journal of the Transportation Research Board*, 2112(1), 111–118. https://doi.org/10.3141/2112-14
+
+Schöbel, A. (2012). Line planning in public transportation: Models and methods. *OR Spectrum*, 34(3), 491–510. https://doi.org/10.1007/s00291-011-0251-6
+
+Wong, R. C. W., Yuen, T. W. Y., Fung, K. W., & Leung, J. M. Y. (2008). Optimizing timetable synchronization for rail mass transit. *Transportation Science*, 42(1), 57–69. https://doi.org/10.1287/trsc.1070.0200
+
+### Ressources en ligne sur les horaires intégrés
+
+de Kemmeter, F. (2023). The integrated clockface timetable. *Mediarail.be*. https://mediarail.wordpress.com/integrated-clockface-timetable/
+
+Levy, A. (2019). The Swiss-German model of public transport. *Pedestrian Observations*. https://pedestrianobservations.com/
+
+Walker, J. (2012). Timed connections vs. high frequency. *Human Transit*. https://humantransit.org/
 
 ### Autres sources
 
