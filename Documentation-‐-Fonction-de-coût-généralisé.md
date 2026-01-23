@@ -94,6 +94,26 @@ CG = Tarif/VT
    + CSA_mode
 ```
 
+### Nomenclature détaillée des variables
+
+Pour une implémentation flexible, les variables suivantes sont recommandées :
+
+| Variable | Description | Section détaillée |
+|----------|-------------|-------------------|
+| `T_acc_orig` | Temps d'accès à l'origine | Section 6.2 |
+| `T_acc_des` | Temps d'accès à la destination | Section 6.2 |
+| `T_mar_corr` | Temps total de marche aux correspondances | Section 5, 7 |
+| `T_mar_corr_i` | Temps de marche à la correspondance i | Section 7 |
+| `T_att_corr` | Temps total d'attente aux correspondances | Section 4, 7 |
+| `T_att_corr_i` | Temps d'attente à la correspondance i | Section 6.1, 8 |
+| `T_veh` | Temps total en véhicule | Section 3 |
+| `T_veh_j` | Temps en véhicule par mode j | Section 3 |
+| `Nb_corr` | Nombre total de correspondances | Section 7 |
+| `Nb_corr_xy` | Nombre de correspondances mode x → mode y | Section 8 |
+| `Corr_k` | Indicateur de la correspondance k | Section 7 |
+| `Int_L1` | Intervalle de service de la première ligne | Section 4 |
+| `Charge_seg` | Charge à bord par segment (v2) | Section 10 |
+
 ### Multiplicatif vs. Additif
 
 Certaines formulations utilisent des facteurs multiplicatifs sur le TEV plutôt que des pénalités additives. Celles-ci sont mathématiquement équivalentes lorsqu'exprimées par rapport au TEV mais diffèrent dans leur mise à l'échelle avec la longueur du trajet.
@@ -482,6 +502,56 @@ Cout_Total_Correspondances = Σᵢ [ PCP(i) + α_marche × Marche(i) + α_attent
 ---
 
 ## 8. Pénalités de correspondance selon la combinaison de fréquences
+
+### 8.1 Correspondances coordonnées et horaires intégrés (Timed Transfers)
+
+La recherche sur les systèmes suisses et allemands montre que les correspondances 
+coordonnées peuvent réduire la pénalité totale de correspondance de **60–80%**.
+
+| Paramètre | Sans coordination | Avec coordination | Réduction |
+|-----------|------------------|-------------------|-----------|
+| Temps d'attente | H/2 (ex: 30 min) | 3-8 min | 73-90% |
+| Anxiété/incertitude | Élevée (+5-10 min) | Faible (+0-2 min) | 80% |
+| PCP base | 10-12 min | 6-8 min | 33% |
+| **Total** | 45-52 min | 9-18 min | **65-80%** |
+
+Voir aussi : [Documentation - Horaires intégrés et cadencés](Documentation-‐-Horaires-intégrés-et-cadencés)
+
+#### Impact sur la fonction de coût généralisé
+
+Sans coordination : Attente moyenne = H/2 (30 min pour un service horaire)
+Avec coordination : Attente moyenne = Buffer/2 (typiquement 3-8 min)
+
+Réduction documentée :
+- Temps d'attente en correspondance : -60% à -85%
+- Pénalité pure de correspondance : -10% à -30% (anxiété réduite)
+- Pénalité de fiabilité : -20% à -50%
+
+#### Formule d'attente espérée avec coordination
+```python
+def attente_correspondance_coordonnee(
+    buffer: float,           # Marge planifiée (min)
+    sigma_arrivee: float,    # Écart-type véhicule alimentant
+    sigma_depart: float,     # Écart-type véhicule connecté
+    headway: float           # Intervalle si correspondance manquée
+) -> float:
+    
+    sigma_combine = sqrt(sigma_arrivee**2 + sigma_depart**2)
+    prob_manquee = 1 - norm.cdf(buffer / sigma_combine)
+    
+    attente_si_reussie = buffer / 2
+    attente_si_manquee = buffer + headway / 2
+    
+    return (1 - prob_manquee) * attente_si_reussie + prob_manquee * attente_si_manquee
+```
+
+#### Recommandation de buffer
+Buffer optimal = 1.5 à 2.0 × σ_combiné (typiquement 2-6 minutes)
+
+#### Exemples mondiaux
+- Suisse : Taktfahrplan intégral depuis 1982, probabilité connexion 98%
+- Allemagne : Deutschlandtakt en développement
+- Pays-Bas : Horaire cadencé depuis 1970
 
 ### Lacune de recherche
 
