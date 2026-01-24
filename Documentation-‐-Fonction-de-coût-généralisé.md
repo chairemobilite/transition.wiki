@@ -121,6 +121,7 @@ Pour une implémentation flexible, les variables suivantes sont recommandées :
 | `T_veh_j` | Temps en véhicule par mode j | Section 3 |
 | `Nb_corr` | Nombre total de correspondances | Section 7 |
 | `Nb_corr_xy` | Nombre de correspondances du mode x vers le mode y | Section 8 |
+| `Nb_corr_freq_xy` | Nombre de correspondances de la fréquence x vers la fréquence y |  |
 | `Corr_k` | Indicateur de la correspondance k | Section 7 |
 | `Int_L1` | Intervalle de service de la première ligne empruntée | Section 4 |
 | `Charge_seg` | Charge à bord par segment (v2) | Section 10 |
