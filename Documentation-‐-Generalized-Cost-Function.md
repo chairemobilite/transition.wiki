@@ -121,6 +121,7 @@ For flexible implementation, the following variables are recommended:
 | `T_ivt_j` | In-vehicle time by mode j | Section 3 |
 | `N_transfers` | Total number of transfers | Section 7 |
 | `N_transfers_xy` | Number of transfers from mode x to mode y | Section 8 |
+| `N_transfers_freq_xy`| Number of transfers from freq x to freq y | |
 | `Transfer_k` | Indicator for transfer k | Section 7 |
 | `Headway_L1` | Service headway of the first line boarded | Section 4 |
 | `Crowding_seg` | On-board crowding by segment (v2) | Section 10 |
