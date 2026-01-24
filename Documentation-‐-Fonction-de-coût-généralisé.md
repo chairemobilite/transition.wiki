@@ -121,7 +121,7 @@ Pour une implémentation flexible, les variables suivantes sont recommandées :
 | `T_veh_j` | Temps en véhicule par mode j | Section 3 |
 | `Nb_corr` | Nombre total de correspondances | Section 7 |
 | `Nb_corr_xy` | Nombre de correspondances du mode x vers le mode y | Section 8 |
-| `Nb_corr_freq_xy` | Nombre de correspondances de la fréquence x vers la fréquence y |  |
+| `Nb_corr_freq_xy` | Nombre de correspondances de la fréquence x vers la fréquence y | Section 8 |
 | `Corr_k` | Indicateur de la correspondance k | Section 7 |
 | `Int_L1` | Intervalle de service de la première ligne empruntée | Section 4 |
 | `Charge_seg` | Charge à bord par segment (v2) | Section 10 |
@@ -532,7 +532,7 @@ Cout_Total_Correspondances = Σᵢ [ PCP(i) + α_marche × Marche(i) + α_attent
 3. Ligne peu fréquente → Ligne fréquente
 4. Ligne peu fréquente → Ligne peu fréquente
 
-Cela représente une **lacune significative dans la littérature** qui pourrait justifier une recherche originale.
+Cela représente une **lacune significative dans la littérature** qui pourrait justifier une recherche originale. Typiquement, en contexte urbain, un ligne est considérée fréquente à <= 10 min d'intervalle, alors qu'en contexte régional on peut aller jusqu'à 15 min et en contexte longue distance ou interurbain, on peut pousser jusqu'à 30 min d'intervalle.
 
 ### Cadre théorique
 
