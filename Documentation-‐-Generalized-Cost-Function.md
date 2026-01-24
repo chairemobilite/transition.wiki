@@ -532,7 +532,7 @@ Total_Transfer_Cost = Σᵢ [ PTP(i) + α_walk × Walk(i) + α_wait × Wait(i) ]
 3. Infrequent line → Frequent line
 4. Infrequent line → Infrequent line
 
-This represents a **significant gap in the literature** that may warrant original research.
+This represents a **significant gap in the literature** that may warrant original research. Typically, in urban context, frequent line is <= 10 min, in regional up to 15 min and for long-distance/intercity: up to 30 min as the threshold.
 
 ### Theoretical Framework
 
