@@ -7,5 +7,5 @@ Voici les sections principales (en développement)
 * Documentation
 > * [Registre foncier](Documentation-‐-Registre-foncier)
 > * [Pondération](../../blob/main/docs/weighting/README_fr.md)
-> * [Fonction de coût généralisé](Documentation-‐-Fonction-de-coût-généralisé)
-> * [Horaires cadencés et intégrés](Documentation-‐-Horaires-intégrés-et-cadencés)
+> * [Fonction de coût généralisé](Documentation-‐-Fonction-de-coût-généralisé) (pas encore complété)
+> * [Horaires cadencés et intégrés](Documentation-‐-Horaires-intégrés-et-cadencés) (pas encore complété)
