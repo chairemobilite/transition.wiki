@@ -7,5 +7,5 @@ Here are the main sections (work in progress):
 * Documentation
 > * [Property registry](Documentation-‐-Property-Registry)
 > * [Weigthing](../../blob/main/docs/weighting/README.md)
-> * [Generalized Cost Function](Documentation-‐-Generalized-Cost-Function)
-> * [Timed-Transfer System](Documentation-‐-Timed‐Transfer-Systems)
+> * [Generalized Cost Function](Documentation-‐-Generalized-Cost-Function) (not yet completed)
+> * [Timed-Transfer System](Documentation-‐-Timed‐Transfer-Systems) (not yet completed)
