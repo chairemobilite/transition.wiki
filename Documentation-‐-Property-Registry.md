@@ -52,21 +52,26 @@ The following schema accommodates diverse international data sources while maint
 | `uuid` | UUID | Unique identifier for the record |
 | `internal_id` | VARCHAR | Local parcel/lot identifier (APN, BBL, matricule) (impossible to standardize) |
 | `address` | VARCHAR | Standardized street address, should be separated into address components or linked to an external address database via address_id |
-| `geometry_polygon` | GEOMETRY | Parcel/building polygon boundary (optional) |
-| `geometry_point` | GEOMETRY | Centroid or address point location |
-| `num_dwellings` | INTEGER | Number of residential units/dwellings |
-| `total_floor_area_m2` | DECIMAL | Gross floor area in square meters |
+| `building_polygon` | GEOMETRY | Building polygon |
+| `parcel_polygon` | GEOMETRY | Parcel polygon boundary |
+| `building_centroid_point` | GEOMETRY | Building Centroid |
+| `parcel_centroid_point` | GEOMETRY | Parcel Centroid |
+| `main_entrance_point` | GEOMETRY | Main entrance point location |
+| `num_flats` | INTEGER | Number of residential units/dwellings |
+| `num_non_residential_units` | INTEGER | Number of non-residential units (commercial/industrial/other) |
+| `total_floor_area_m2` | DECIMAL | Gross floor area in square meters (including all levels) |
 | `levels` | INTEGER | Number of floors/levels/stories above ground |
 | `year_built` | INTEGER | Year of original construction |
 | `building_type` | VARCHAR | Building classification (hard to standardize) |
 | `assessed_value_total` | DECIMAL | Total assessed value (local currency) |
 | `assessed_value_land` | DECIMAL | Land component of assessed value |
 | `assessed_value_building` | DECIMAL | Building value |
-| `lot_area_m2` | DECIMAL | Land parcel area in square meters |
+| `parcel_area_m2` | DECIMAL | Land parcel area in square meters |
 | `land_use_code` | VARCHAR | Zoning/land use classification (hard to standardize) |
 | `country` | VARCHAR | ISO country code |
 | `region` | VARCHAR | Province/state identifier |
 | `municipality` | VARCHAR | Municipality/City/Village/Town identifier |
+| `borough` | VARCHAR | Borough/District/Neighbourhood identifier |
 | `last_updated` | DATE | Date of last data refresh |
 
 ---
