@@ -52,21 +52,26 @@ Le schéma suivant accommode diverses sources de données internationales tout e
 | `uuid` | UUID | Identifiant unique pour l'enregistrement |
 | `internal_id` | VARCHAR | Identifiant local de parcelle/lot (APN, BBL, matricule) (impossible à standardiser) |
 | `address` | VARCHAR | Adresse standardisée, devrait être séparée en composantes d'adresse ou liée à une base de données d'adresses externe via address_id |
-| `geometry_polygon` | GEOMETRY | Limite polygonale de la parcelle/du bâtiment (optionnel) |
-| `geometry_point` | GEOMETRY | Centroïde ou point d'adresse |
-| `num_dwellings` | INTEGER | Nombre d'unités résidentielles/logements |
-| `total_floor_area_m2` | DECIMAL | Superficie brute au sol en mètres carrés |
-| `levels` | INTEGER | Nombre d'étages/niveaux au-dessus du sol |
+| `building_polygon` | GEOMETRY | Polygone du bâtiment |
+| `parcel_polygon` | GEOMETRY | Limite polygonale du lot |
+| `building_centroid_point` | GEOMETRY | Centroïde du bâtiment |
+| `parcel_centroid_point` | GEOMETRY | Centroïde du lot |
+| `main_entrance_point` | GEOMETRY | Porte d'entrée principale |
+| `num_flats` | INTEGER | Nombre d'unités résidentielles/logements |
+| `num_non_residential_units` | INTEGER | Nombre d'unités non résidentielles (commerciales/industrielles/autres) |
+| `total_floor_area_m2` | DECIMAL | Superficie d'étage en mètres carrés (incluant tous les étages) |
+| `levels` | INTEGER | Nombre d'étages au-dessus du sol |
 | `year_built` | INTEGER | Année de construction originale |
 | `building_type` | VARCHAR | Classification du bâtiment (difficile à standardiser) |
 | `assessed_value_total` | DECIMAL | Valeur évaluée totale (monnaie locale) |
 | `assessed_value_land` | DECIMAL | Composante terrain de la valeur évaluée |
 | `assessed_value_building` | DECIMAL | Valeur du bâtiment |
-| `lot_area_m2` | DECIMAL | Superficie de la parcelle en mètres carrés |
+| `parcel_area_m2` | DECIMAL | Superficie du lot en mètres carrés |
 | `land_use_code` | VARCHAR | Classification de zonage/utilisation du sol (difficile à standardiser) |
 | `country` | VARCHAR | Code pays ISO |
 | `region` | VARCHAR | Identifiant province/état |
 | `municipality` | VARCHAR | Identifiant municipalité/ville/village |
+| `borough` | VARCHAR | Identifiant arrondissement/district/quartier |
 | `last_updated` | DATE | Date de la dernière mise à jour des données |
 
 ---
