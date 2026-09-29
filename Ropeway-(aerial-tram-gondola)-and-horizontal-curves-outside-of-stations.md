@@ -1,6 +1,6 @@
 <p><em>Last reviewed: 2026-09</em> · <a href="https://claude.ai/chat/Courbes-horizontales-transport-par-cable">Version française</a></p>
 <blockquote>
-<p><strong>Note:</strong> This page was drafted by Claude Opus 5.5 (Anthropic's AI model) in September 2026, based on web research. The sources are listed at the bottom of the page. The content has been verified and validated by @kaligrafy</p>
+<p><strong>Note:</strong> This page was drafted by Claude Opus 5.5 (Anthropic's AI model) in September 2026, based on web research. The sources are listed at the bottom of the page. The content has been verified and validated by @kaligrafy.</p>
 </blockquote>
 <h2>Question</h2>
 <p>Can a ropeway change direction <strong>on the line</strong> (outside a station), using the same rope, <strong>without detaching or slowing down</strong> the carriers?</p>
