@@ -117,16 +117,3 @@ A tensioned rope deflected horizontally pulls toward the inside of the curve, so
 
 ## References
 
-1. <a name="ref-1"></a>ISR Internationale Seilbahn Rundschau (2016). [*[Weltneuheit in Mayrhofen](https://isr.at/weltneuheit-in-mayrhofen/)*](https://isr.at/weltneuheit-in-mayrhofen/) (3S Penkenbahn, technical data).
-2. <a id="ref-2">Doppelmayr. [*[Penkenbahn](https://www.doppelmayr.com/de/systeme/referenzen/30-tgd-penkenbahn/)*](https://www.doppelmayr.com/de/systeme/referenzen/30-tgd-penkenbahn/) (reference page)</a>.
-3. <a id="ref-3">Alpintreff. [*[2S Penkenbahn 1995–2015](https://www.alpintreff.de/regionen/201469-Alte-Penkenbahn/)*](https://www.alpintreff.de/regionen/201469-Alte-Penkenbahn/)</a>.
-4. <a id="ref-4">Skiwelt.de. [*[3S Penkenbahn in Mayrhofen](https://www.skiwelt.de/regionen/201697-3S-Penkenbahn/)*](https://www.skiwelt.de/regionen/201697-3S-Penkenbahn/)</a>.
-5. <a id="ref-5">Wikipedia (de). [*[Gondelbahn Rellerli](https://de.wikipedia.org/wiki/Gondelbahn_Rellerli)*](https://de.wikipedia.org/wiki/Gondelbahn_Rellerli)</a>.
-6. <a id="ref-6">Schweizer Seilbahninventar, Swiss Federal Office of Culture. [*[72.073 Schönried – Rellerligrat](https://www.seilbahninventar.ch/objekt.php?objid=40515&lang=de)*](https://www.seilbahninventar.ch/objekt.php?objid=40515&lang=de)</a>.
-7. <a id="ref-7">ISR Internationale Seilbahn Rundschau (2022). [*[Sesselbahn mit BACO-Kurve in Pontresina](https://isr.at/sesselbahn-mit-baco-kurve-in-pontresina/)*](https://isr.at/sesselbahn-mit-baco-kurve-in-pontresina/)</a>.
-8. <a id="ref-8">SMT Scharf. [*[Chairlifts – The Economic Personnel Mover](https://www.smtscharf.com/wp-content/uploads/2021/03/Sessellift_GB-1.pdf)*](https://www.smtscharf.com/wp-content/uploads/2021/03/Sessellift_GB-1.pdf) (brochure, PDF)</a>.
-9. <a id="ref-9">POMA. [*[Detachable surface lift](https://www.poma.net/en/product-range/detachable-surface-lift/)*](https://www.poma.net/en/product-range/detachable-surface-lift/)</a>.
-10. <a id="ref-10">Wikipedia (de). [*[Kurvenschlepplift](https://de.wikipedia.org/wiki/Kurvenschlepplift)*](https://de.wikipedia.org/wiki/Kurvenschlepplift)</a>.
-11. <a id="ref-11">POMA. [*[Dubai Indoor Skiing – fixed chairlift](https://www.poma.net/en/work/dubai-indoor-skiing-chailift/)*](https://www.poma.net/en/work/dubai-indoor-skiing-chailift/)</a>.
-12. <a id="ref-12">[*[Aerial Ropeways – Design Code of Practice](https://www.scribd.com/doc/170421847/Aerial-Ropeways-Design-Practice)*](https://www.scribd.com/doc/170421847/Aerial-Ropeways-Design-Practice) (Indian code, via Scribd)</a>.
-13. <a id="ref-13">The Gondola Project (2013). [*[Curvo Ropeway: Non-Linear Aerial Urban Cable Cars by CSR](https://www.gondolaproject.com/2013/06/19/curvo-ropeway-non-linear-aerial-urban-cable-cars-by-csr/)*](https://www.gondolaproject.com/2013/06/19/curvo-ropeway-non-linear-aerial-urban-cable-cars-by-csr/)</a>.
