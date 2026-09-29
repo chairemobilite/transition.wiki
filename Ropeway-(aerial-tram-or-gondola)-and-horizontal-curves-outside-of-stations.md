@@ -117,7 +117,7 @@ A tensioned rope deflected horizontally pulls toward the inside of the curve, so
 
 ## References
 
-1. <a id="ref-1">ISR Internationale Seilbahn Rundschau (2016). [*[Weltneuheit in Mayrhofen](https://isr.at/weltneuheit-in-mayrhofen/)*](https://isr.at/weltneuheit-in-mayrhofen/) (3S Penkenbahn, technical data)</a>.
+1. <a name="ref-1"></a>ISR Internationale Seilbahn Rundschau (2016). [*[Weltneuheit in Mayrhofen](https://isr.at/weltneuheit-in-mayrhofen/)*](https://isr.at/weltneuheit-in-mayrhofen/) (3S Penkenbahn, technical data).
 2. <a id="ref-2">Doppelmayr. [*[Penkenbahn](https://www.doppelmayr.com/de/systeme/referenzen/30-tgd-penkenbahn/)*](https://www.doppelmayr.com/de/systeme/referenzen/30-tgd-penkenbahn/) (reference page)</a>.
 3. <a id="ref-3">Alpintreff. [*[2S Penkenbahn 1995–2015](https://www.alpintreff.de/regionen/201469-Alte-Penkenbahn/)*](https://www.alpintreff.de/regionen/201469-Alte-Penkenbahn/)</a>.
 4. <a id="ref-4">Skiwelt.de. [*[3S Penkenbahn in Mayrhofen](https://www.skiwelt.de/regionen/201697-3S-Penkenbahn/)*](https://www.skiwelt.de/regionen/201697-3S-Penkenbahn/)</a>.
