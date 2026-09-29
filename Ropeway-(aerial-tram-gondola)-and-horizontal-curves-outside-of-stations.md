@@ -1,4 +1,3 @@
-<html><head></head><body><h1>Ropeway horizontal curves on the line</h1>
 <p><em>Last reviewed: 2026-09</em> · <a href="TODO">Version française</a></p>
 <h2>Question</h2>
 <p>Can a ropeway change direction <strong>on the line</strong> (outside a station), using the same rope, <strong>without detaching or slowing down</strong> the carriers?</p>
