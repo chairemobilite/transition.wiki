@@ -11,4 +11,4 @@ Here are the main sections (work in progress):
 > * [Timed-Transfer System](Documentation-‐-Timed‐Transfer-Systems) (not yet completed)
 
 * Technical notes
-> * [Can a ropeway change direction on the line (outside a station)?](Can-a-ropeway-aerial-tram-gondola-change-direction-on-the-line-(outside-a-station)%3F)
+> * [Can a ropeway change direction on the line (outside a station)?](https://github.com/chairemobilite/transition/wiki/Can-a-ropeway-aerial-tram-gondola-change-direction-on-the-line-(outside-a-station)%3F)
