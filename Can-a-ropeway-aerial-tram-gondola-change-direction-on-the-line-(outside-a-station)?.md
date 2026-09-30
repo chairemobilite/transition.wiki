@@ -1,4 +1,4 @@
-*Last reviewed: 2026-09*
+*Last reviewed: 2026-09-30*
  
 > **Note:** This page was drafted by Claude Opus 5.5 (Anthropic's AI model) in September 2026, based on web research. The sources are listed at the bottom of the page. The content has been verified and validated by @kaligrafy.
  
