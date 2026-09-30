@@ -1,4 +1,4 @@
-*Dernière révision : 2026-09*
+*Dernière révision : 2026-09-30*
  
 > **Note :** Cette page a été rédigée par Claude Opus 5.5 (modèle d'IA d'Anthropic) en septembre 2026, à partir d'une recherche web. Les sources sont listées au bas de la page. Le contenu a été vérifié et validé par @kaligrafy.
  
