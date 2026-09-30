@@ -49,12 +49,13 @@ A tensioned rope deflected horizontally pulls toward the inside of the curve, so
  
 - The Swiss ropeway inventory describes Rellerli's tower 11 as also built as an intermediate station [[6]](#ref-6). Other sources describe cabins crossing the curve at line speed on inclined rollers [[5]](#ref-5). This was not confirmed in a primary source.
 - Reference [[12]](#ref-12) is an unofficial copy of a non-European code. It should ideally be replaced by a verified normative limit (EN 12929/12930 or CSA Z98).
-## References
 
 ## In Transition
 
 In Transition, the ropeway mode (gondola/aerial tram) cannot turn and does not allow waypoints outside of the stations and does not allow smoothing of the rope curve (horizontally). Feel free to ask for support in an issue if it would be useful in a specific case though.
- 
+
+## References
+
 1. <a name="ref-1"></a>ISR Internationale Seilbahn Rundschau (2016). [*Weltneuheit in Mayrhofen*](https://isr.at/weltneuheit-in-mayrhofen/) (3S Penkenbahn, technical data).
 2. <a name="ref-2"></a>Doppelmayr. [*Penkenbahn*](https://www.doppelmayr.com/de/systeme/referenzen/30-tgd-penkenbahn/) (reference page).
 3. <a name="ref-3"></a>Alpintreff. [*2S Penkenbahn 1995–2015*](https://www.alpintreff.de/regionen/201469-Alte-Penkenbahn/).
