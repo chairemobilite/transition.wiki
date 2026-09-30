@@ -33,11 +33,13 @@ A tensioned rope deflected horizontally pulls toward the inside of the curve, so
 2. **Curved track-rope saddles plus special haul-rope guidance** (3S). The Penkenbahn required a test curve, a redesigned carriage, a new sheave and dedicated rope-position monitoring [[1]](#ref-1).
 3. **BACO deflection sheave** (Max Maurer, late 1960s): the rope rests on vertically movable blocks, and a "roof" on the grip lifts a few blocks to let the grip pass. Drawbacks: block wear, centrifugal torsion on the chairs, reduced speed, and repeated axle damage at Pontresina [[7]](#ref-7).
 4. **Low-speed curve rollers** (mine chairlifts): large angles, but only at about 1.5 m/s with light carriers [[8]](#ref-8).
+
 ## Excluded or unconfirmed
  
 - **Ski Dubai** chairlift: the turn happens at a mid-station, so it is not an on-line curve [[11]](#ref-11).
 - **CURVO** (India): a vertical-grip concept claiming curves at line speed. No operating installation was found [[13]](#ref-13).
 - **Funitel** and **reversible aerial tramways**: no on-line horizontal curve example was found.
+
 ## Takeaways for planning
  
 - On-line curves are proven at up to about **6.5° per tower** for a modern high-capacity system (3S), with custom engineering [[1]](#ref-1).
@@ -48,6 +50,10 @@ A tensioned rope deflected horizontally pulls toward the inside of the curve, so
 - The Swiss ropeway inventory describes Rellerli's tower 11 as also built as an intermediate station [[6]](#ref-6). Other sources describe cabins crossing the curve at line speed on inclined rollers [[5]](#ref-5). This was not confirmed in a primary source.
 - Reference [[12]](#ref-12) is an unofficial copy of a non-European code. It should ideally be replaced by a verified normative limit (EN 12929/12930 or CSA Z98).
 ## References
+
+## In Transition
+
+In Transition, the ropeway mode (gondola/aerial tram) cannot turn and does not allow waypoints outside of the stations and does not allow smoothing of the rope curve (horizontally). Feel free to ask for support in an issue if it would be useful in a specific case though.
  
 1. <a name="ref-1"></a>ISR Internationale Seilbahn Rundschau (2016). [*Weltneuheit in Mayrhofen*](https://isr.at/weltneuheit-in-mayrhofen/) (3S Penkenbahn, technical data).
 2. <a name="ref-2"></a>Doppelmayr. [*Penkenbahn*](https://www.doppelmayr.com/de/systeme/referenzen/30-tgd-penkenbahn/) (reference page).
